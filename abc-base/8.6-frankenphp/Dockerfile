@@ -1,0 +1,61 @@
+# PIE replaces PECL, which the PHP 8.6 images no longer ship. install-php-extensions in the
+# base image still needs PECL for redis.
+FROM ghcr.io/php/pie:1.6.4-bin@sha256:884a8acc7c2ead5091d93aa584d2af7f339ece214071c0abc80e0dae29093747 AS pie
+
+FROM dunglas/frankenphp:1-php8.6-trixie@sha256:34a37bfc4191e800c03000e038e0ecd13e24f54a89596ad0289e504fb2fd5d6c
+
+# Set by the build workflow from .github/apt-upgrades.sh: it changes when Debian has updates
+# for this image's packages, so the build reruns the apt steps instead of using the cache.
+ARG APT_UPGRADES
+
+# Install dependencies and PHP extensions.
+RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
+  set -x \
+  # Symlink supervisord config.
+  && ln -s /usr/local/etc/supervisord.conf /etc/ \
+  # Web-writable state directory.
+  && install -d -o www-data -g www-data /run/www \
+  # Empty default crontab.
+  && touch /etc/crontab \
+  # Run-time dependencies.
+  && apt-get update \
+  && apt-get upgrade -y \
+  && apt-get install -y --no-install-recommends \
+    default-mysql-client \
+    jq \
+    pwgen \
+    supervisor \
+    tini \
+    unzip \
+    vim \
+  # Build PHP extensions.
+  && install-php-extensions \
+    @composer \
+    exif \
+    gd \
+    gettext \
+    gmp \
+    intl \
+    ldap \
+    pcntl \
+    pdo_mysql \
+    pdo_pgsql \
+    zip \
+  && pie install phpredis/phpredis \
+  # Fix up some confusing stuff from the base image.
+  && rm -fr /app/public /etc/frankenphp \
+  && chown -R www-data:www-data /config /data
+
+# Copy MinIO client.
+COPY --from=pgsty/mc:latest@sha256:6dbd022bd3c11bad8242646240b8fcd28f6facc1121b3616f6d0a49771f05080 /usr/bin/mc /usr/bin/mc
+
+# Copy pocketcron.
+COPY --from=ghcr.io/angrybytes/pocketcron@sha256:d3c0dc1abbff683809a694ea7df80adcfd87e1ed6545795dc3ae6d554966cae2 /usr/bin/pocketcron /usr/bin/pocketcron
+
+# Copy configuration files and scripts.
+COPY usrlocal/ /usr/local/
+COPY etc/ /etc/
+
+# Image configuration.
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["supervisord"]
