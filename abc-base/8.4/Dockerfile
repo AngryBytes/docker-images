@@ -91,7 +91,7 @@ RUN set -x \
   && install -d -o www-data -g www-data /var/log/nginx /var/cache/nginx
 
 # Copy MinIO client.
-COPY --from=pgsty/mc:latest@sha256:a06865b0188e26e91e710f38ade6025c71de209a90035607822f1518f949e6b9 /usr/bin/mc /usr/bin/mc
+COPY --from=pgsty/mc:latest@sha256:6dbd022bd3c11bad8242646240b8fcd28f6facc1121b3616f6d0a49771f05080 /usr/bin/mc /usr/bin/mc
 
 # Copy pocketcron.
 COPY --from=ghcr.io/angrybytes/pocketcron@sha256:d3c0dc1abbff683809a694ea7df80adcfd87e1ed6545795dc3ae6d554966cae2 /usr/bin/pocketcron /usr/bin/pocketcron
