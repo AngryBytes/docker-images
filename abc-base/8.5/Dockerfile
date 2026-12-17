@@ -96,7 +96,7 @@ RUN set -x \
   && install -d -o www-data -g www-data /var/log/nginx /var/cache/nginx
 
 # Copy Composer.
-COPY --from=composer:latest@sha256:25dd5de7533c436451493efa4f12e49773629edd1e695d3f5d57d01933ff4ce4 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:latest@sha256:872f2298b722b665f5f3e6d8589d77fdc37f509da946e6835e59d08b86d0f9d6 /usr/bin/composer /usr/local/bin/composer
 
 # Copy MinIO client.
 COPY --from=pgsty/mc:latest@sha256:6dbd022bd3c11bad8242646240b8fcd28f6facc1121b3616f6d0a49771f05080 /usr/bin/mc /usr/bin/mc
