@@ -1,4 +1,4 @@
-FROM php:8.5-fpm-trixie@sha256:e81fa4b7089f932d3e23969ce12ba0b562e0dd30043cbea8f4247fad895abbf2
+FROM php:8.5-fpm-trixie@sha256:057b3e3fd24bc0039a85043409f4b4355ffc12fd8b1e6a26f698ebc7743d2b55
 
 # Set by the build workflow from .github/apt-upgrades.sh: it changes when Debian has updates
 # for this image's packages, so the build reruns the apt steps instead of using the cache.
