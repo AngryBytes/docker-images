@@ -1,4 +1,4 @@
-FROM php:8.3-fpm-bookworm@sha256:2a2c397b6da169df440f1e836a2724f3e98f31a85e61ce6f522b1b8ac2f5b3c6
+FROM php:8.3-fpm-bookworm@sha256:fc9eca169ac6c0904e1c2f17762901ad675644fbf17ef1f976ca6fc712b49f39
 
 # Set by the build workflow from .github/apt-upgrades.sh: it changes when Debian has updates
 # for this image's packages, so the build reruns the apt steps instead of using the cache.
