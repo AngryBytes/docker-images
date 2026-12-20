@@ -1,4 +1,4 @@
-FROM node:24.24.0-trixie-slim@sha256:696012ce8fdf5dfaf5e4e65cfbfc0acb868dc62011226adcfb22e7f1b5e89cf7
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 # Set by the build workflow from .github/apt-upgrades.sh: it changes when Debian has updates
 # for this image's packages, so the build reruns the apt steps instead of using the cache.
