@@ -75,7 +75,12 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
   # No memcached: the latest release (3.4.0) doesn't compile on PHP 8.6. Add it back, with its
   # libmemcached packages (see 8.5), once there is a release that supports PHP 8.6:
   # https://github.com/php-memcached-dev/php-memcached/issues/586
-  && pie install phpredis/phpredis \
+  # Retry: PIE downloads from GitHub, and one failed download would fail the build.
+  && for attempt in 1 2 3 4 5; do \
+    pie install phpredis/phpredis && break; \
+    [ "$attempt" -lt 5 ] || exit 1; \
+    sleep 15; \
+  done \
   # Cleanup.
   && apt-mark auto '.*' > /dev/null \
   && apt-mark manual $savedAptMark > /dev/null \

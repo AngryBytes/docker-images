@@ -50,10 +50,15 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     pdo_mysql \
     pdo_pgsql \
     zip \
-  && pie install phpredis/phpredis \
-    --enable-redis-lz4 --with-liblz4=yes \
-    --enable-redis-lzf --with-liblzf=yes \
-    --enable-redis-zstd --with-libzstd=yes \
+  # Retry: PIE downloads from GitHub, and one failed download would fail the build.
+  && for attempt in 1 2 3 4 5; do \
+    pie install phpredis/phpredis \
+      --enable-redis-lz4 --with-liblz4=yes \
+      --enable-redis-lzf --with-liblzf=yes \
+      --enable-redis-zstd --with-libzstd=yes && break; \
+    [ "$attempt" -lt 5 ] || exit 1; \
+    sleep 15; \
+  done \
   && apt-get purge -y --auto-remove liblz4-dev liblzf-dev libzstd-dev \
   # Fix up some confusing stuff from the base image.
   && rm -fr /app/public /etc/frankenphp \
