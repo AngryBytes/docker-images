@@ -23,11 +23,19 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
   && apt-get install -y --no-install-recommends \
     default-mysql-client \
     jq \
+    liblz4-1 \
+    liblzf1 \
+    libzstd1 \
     pwgen \
     supervisor \
     tini \
     unzip \
     vim \
+  # Build-time dependencies for redis compression.
+  && apt-get install -y --no-install-recommends \
+    liblz4-dev \
+    liblzf-dev \
+    libzstd-dev \
   # Build PHP extensions.
   && install-php-extensions \
     @composer \
@@ -43,6 +51,10 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     pdo_pgsql \
     zip \
   && pie install phpredis/phpredis \
+    --enable-redis-lz4 --with-liblz4=yes \
+    --enable-redis-lzf --with-liblzf=yes \
+    --enable-redis-zstd --with-libzstd=yes \
+  && apt-get purge -y --auto-remove liblz4-dev liblzf-dev libzstd-dev \
   # Fix up some confusing stuff from the base image.
   && rm -fr /app/public /etc/frankenphp \
   && chown -R www-data:www-data /config /data
