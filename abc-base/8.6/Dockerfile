@@ -27,8 +27,6 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     libgd3 \
     libgmpxx4ldbl \
     libicu76 \
-    libmemcached11 \
-    libmemcachedutil2 \
     libpq5 \
     libzip5 \
     "nginx=1.31.9-1~${VERSION_CODENAME}" \
@@ -50,7 +48,6 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     libgmp-dev \
     libicu-dev \
     libldap2-dev \
-    libmemcached-dev \
     libonig-dev \
     libpq-dev \
     libsqlite3-dev \
@@ -75,7 +72,9 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     pdo_pgsql \
     pdo_sqlite \
     zip \
-  && pie install php-memcached/php-memcached \
+  # No memcached: the latest release (3.4.0) doesn't compile on PHP 8.6. Add it back, with its
+  # libmemcached packages (see 8.5), once there is a release that supports PHP 8.6:
+  # https://github.com/php-memcached-dev/php-memcached/issues/586
   && pie install phpredis/phpredis \
   # Cleanup.
   && apt-mark auto '.*' > /dev/null \
