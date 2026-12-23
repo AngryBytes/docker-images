@@ -37,6 +37,7 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     gmp \
     intl \
     ldap \
+    mbstring \
     pcntl \
     pdo_mysql \
     pdo_pgsql \
