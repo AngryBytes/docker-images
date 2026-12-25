@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1-php8.5-trixie@sha256:b4d48156eddb8f24b56b27f19d046745d2b27c7a576f2d762c31d02937361e93
+FROM dunglas/frankenphp:1-php8.5-trixie@sha256:844173728f930a0d5ce86a2b75255b32966b57842f2a302c63fa2c13db687ffb
 
 # Set by the build workflow from .github/apt-upgrades.sh: it changes when Debian has updates
 # for this image's packages, so the build reruns the apt steps instead of using the cache.
